@@ -2,6 +2,7 @@
 import { home } from './library.js';
 import { reader } from './reader.js';
 import { uploadComic } from './api.js';
+import { countPages } from './pdf.js';
 
 // Keep references to the view container and native upload dialog.
 const app = document.getElementById('app');
@@ -36,7 +37,12 @@ document.getElementById('form').onsubmit = async (e) => {
   btn.disabled = true;
   try {
     // Package the named form inputs, including the PDF, as multipart data.
-    await uploadComic(new FormData(e.target));
+    const body = new FormData(e.target);
+    // Parse the selected PDF before sending it and include its page count as metadata.
+    btn.textContent = 'Reading PDF';
+    body.set('pageCount', String(await countPages(body.get('pdf'))));
+    btn.textContent = 'Uploading';
+    await uploadComic(body);
     // Clear the completed form, close it, and refresh the current view.
     e.target.reset();
     dlg.close();

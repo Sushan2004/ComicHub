@@ -18,3 +18,14 @@ export async function drawPage(pdf, num, canvas, width) {
   await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
 }
 
+// Count pages before uploading, using the same pdf.js parser as the reader.
+export async function countPages(file) {
+  const task = pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+  try {
+    const pdf = await task.promise;
+    return pdf.numPages;
+  } finally {
+    // Release the parsing worker and document even if the PDF cannot be opened.
+    await task.destroy();
+  }
+}

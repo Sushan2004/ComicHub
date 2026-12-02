@@ -8,7 +8,15 @@ Rule for this project: only upload comics I own for my own use. The site stays p
 
 Requires Node.js 20 or newer. Run `npm install`, copy `.env.example` to `.env` if needed, then run `npm start`. Open http://127.0.0.1:3000. Use `npm run dev` for automatic server restarts.
 
-Step 1 organizes the prototype into server modules and browser JavaScript/CSS files. Metadata still uses `data.json`; SQLite and login are later phases. The server defaults to localhost because PDFs are not yet protected by login. Change `PORT` in `.env` to use another port.
+Step 1 organizes the prototype into server modules and browser JavaScript/CSS files. Phase 2 stores metadata in `comichub.sqlite`; login is a later phase. The server defaults to localhost because PDFs are not yet protected by login. Change `PORT` in `.env` to use another port.
+
+## SQLite (Phase 2)
+
+On startup, `server/db.js` creates `comichub.sqlite` and imports any existing `data.json` records in one transaction. The JSON file remains as a backup; a migration marker prevents repeat imports. Existing comic IDs and PDF files stay unchanged. Stop the old server and restart with `npm start` to switch to SQLite.
+
+New uploads include a page count from the browser’s pdf.js parser and a byte size measured by the server. Imported records use zero for unknown page counts and sizes. Client page counts are validated as positive integers, not independently verified against the PDF on the server. The API keeps the existing `id`, `title`, `file`, and `added` fields and adds `pageCount` and `sizeBytes`.
+
+Run `npm test` to check database persistence, migration, and parameterized queries using temporary files. To check manually, upload a PDF, restart the server, and confirm it remains in the library and opens. SQLite files and their journal files are ignored by Git.
 
 ## Goals
 
