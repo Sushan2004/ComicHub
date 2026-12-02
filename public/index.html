@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComicHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#/">ComicHub</a>
+  <button id="addBtn">Upload PDF</button>
+</header>
+<div id="app"></div>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2>Upload a comic</h2>
+    <input type="text" name="title" placeholder="Title, for example Invincible Vol 1">
+    <input type="file" name="pdf" accept="application/pdf" required>
+    <div class="row">
+      <button type="button" class="ghost" id="cancel">Cancel</button>
+      <button type="submit" id="send">Upload</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

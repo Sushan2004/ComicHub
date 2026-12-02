@@ -1,0 +1,10 @@
+node_modules/
+uploads/
+.env
+.env.*
+!.env.example
+data.json
+*.sqlite
+*.sqlite-*
+.DS_Store
+npm-debug.log*
