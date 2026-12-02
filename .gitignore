@@ -1,10 +1,15 @@
+# Installed packages are recreated with npm install.
 node_modules/
+# Keep personal PDFs out of Git.
 uploads/
+# Ignore local configuration and secrets, but retain the shareable example.
 .env
 .env.*
 !.env.example
+# Keep local metadata and future SQLite database files out of Git.
 data.json
 *.sqlite
 *.sqlite-*
+# Ignore macOS metadata and npm diagnostic logs.
 .DS_Store
 npm-debug.log*

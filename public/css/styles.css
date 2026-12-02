@@ -1,30 +1,60 @@
+/* Shared dark-theme colors reused throughout the interface. */
 :root { --bg:#1c1d22; --card:#26272e; --line:#3a3b45; --text:#f1f1f4; --muted:#9a9ba6; --accent:#6366f1; }
+/* Include padding and borders in element sizes and remove default margins. */
 * { box-sizing: border-box; margin: 0; }
+/* Apply the page background, text color, and font stack. */
 body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+/* Keep navigation links visually consistent with surrounding content. */
 a { color: inherit; text-decoration: none; }
+/* Place the brand and upload action on opposite sides of the header. */
 header { display: flex; align-items: center; justify-content: space-between; padding: 18px 6vw; border-bottom: 1px solid var(--line); }
+/* Emphasize the ComicHub brand. */
 .logo { font-weight: 700; font-size: 22px; }
+/* Style primary buttons and button-like links. */
 button, .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font: 600 14px Inter, sans-serif; cursor: pointer; }
+/* Style secondary actions with a transparent background. */
 button.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+/* Provide responsive side spacing for the library. */
 main { padding: 32px 6vw; }
+/* Space and size section headings. */
 h2 { font-size: 22px; margin-bottom: 18px; }
+/* Fit as many columns as possible while keeping covers at least 170 pixels wide. */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px; }
+/* Anchor each card’s overlaid delete button. */
 .card { position: relative; }
+/* Reserve a book-shaped cover area before the PDF is rendered. */
 .cover { aspect-ratio: 2/3; background: var(--card); border-radius: 12px; overflow: hidden; display: block; }
+/* Fill the cover frame with the rendered canvas. */
 .cover canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Style comic titles below their covers. */
 .card h3 { font-size: 15px; font-weight: 500; margin-top: 10px; }
+/* Position the delete action over the cover and hide it until hover. */
 .card .del { position: absolute; top: 8px; right: 8px; padding: 4px 9px; font-size: 12px; background: rgba(0,0,0,.65); opacity: 0; }
+/* Reveal the delete button when its card is hovered. */
 .card:hover .del { opacity: 1; }
+/* Center the empty-library message. */
 .empty { color: var(--muted); padding: 60px 0; text-align: center; }
+/* Size and style the native upload dialog for desktop and mobile. */
 dialog { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 26px; width: min(420px, 92vw); }
+/* Dim the page behind the open modal. */
 dialog::backdrop { background: rgba(0,0,0,.6); }
+/* Space upload form controls vertically. */
 dialog form { display: grid; gap: 14px; }
+/* Style the title input to match the dark theme. */
 input[type=text] { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--text); font: 14px Inter, sans-serif; }
+/* Style the browser’s file picker text. */
 input[type=file] { color: var(--muted); font-size: 14px; }
+/* Align dialog actions to the right. */
 .row { display: flex; gap: 10px; justify-content: flex-end; }
+/* Keep reader controls at the top while pages scroll beneath them. */
 .reader-bar { position: sticky; top: 0; z-index: 5; background: rgba(28,29,34,.92); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 16px; padding: 12px 6vw; border-bottom: 1px solid var(--line); }
+/* Truncate long comic titles to leave space for other toolbar controls. */
 .reader-bar .title { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Use a subdued color for the page indicator. */
 .reader-bar .count { color: var(--muted); font-size: 14px; }
+/* Center the reader and add space after the last page. */
 #pages { max-width: 820px; margin: 0 auto; padding: 16px 0 60px; }
+/* Separate PDF pages with a small gap and placeholder background. */
 .page { background: var(--card); margin-bottom: 4px; }
+/* Scale page canvases to their container without an inline baseline gap. */
 .page canvas { width: 100%; display: block; }
