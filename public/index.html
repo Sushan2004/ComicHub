@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Use UTF-8 for text and size the layout for the device viewport. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Set the browser tab name. -->
+<title>ComicHub</title>
+<!-- Load the Inter font; CSS provides system-font fallbacks. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Load pdf.js before the application modules use its global API. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<!-- Load the shared library, dialog, and reader styles. -->
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<!-- Keep branding and the upload action available above the active view. -->
+<header>
+  <a class="logo" href="#/">ComicHub</a>
+  <button id="addBtn">Upload PDF</button>
+</header>
+<!-- JavaScript replaces this container with the library or reader. -->
+<div id="app"></div>
+
+<!-- Native modal for entering a title and choosing a PDF. -->
+<dialog id="dlg">
+  <form id="form">
+    <h2>Upload a comic</h2>
+    <!-- Named inputs become fields in the upload FormData. -->
+    <input type="text" name="title" placeholder="Title, for example Invincible Vol 1">
+    <!-- Limit the picker to PDFs; the server still decides whether to accept the upload. -->
+    <input type="file" name="pdf" accept="application/pdf" required>
+    <!-- Cancel closes the dialog; Upload submits the form. -->
+    <div class="row">
+      <button type="button" class="ghost" id="cancel">Cancel</button>
+      <button type="submit" id="send">Upload</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Load the application entry point and its imported modules after HTML parsing. -->
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
